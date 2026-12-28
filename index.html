@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Show Marquee for FPP</title>
+<meta name="description" content="A free FPP plugin that turns your LED matrix into a sign for your light show: countdown, show times, weather, social handles, a QR code and your own messages.">
+<meta property="og:title" content="Show Marquee for FPP">
+<meta property="og:description" content="Turn your LED matrix into a sign for your light show.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://showmarquee.chuckhergenroeder.com/">
+<meta property="og:image" content="https://showmarquee.chuckhergenroeder.com/img/matrix.jpg">
+<link rel="canonical" href="https://showmarquee.chuckhergenroeder.com/">
+<link rel="icon" href="img/icon.png">
+<style>
+@font-face{font-family:Overpass;src:url(fonts/overpass.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--night:#231942;--ink:#221a38;--snow:#f7f8fd;--red:#c8102e;--soft:#574d70}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--snow);color:var(--ink);font:17px/1.55 Overpass,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+h1{font-size:clamp(34px,5.4vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,42px);line-height:1.08;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+h3{font-size:20px;line-height:1.25;font-weight:750}
+a{color:inherit}img,video{max-width:100%;display:block}
+:focus-visible{outline:3px solid #ff5a70;outline-offset:3px}
+.in{width:min(1200px,100% - max(10vw,32px));margin-inline:auto}
+.band{padding-block:clamp(48px,7vw,92px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:8px;background:var(--red);color:#fff;font:700 17px/1.2 Overpass,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:#a80c25}
+.alt{background:none;box-shadow:inset 0 0 0 2px currentColor}.alt:hover{background:#ffffff1f}
+
+.hero{position:relative;background:linear-gradient(#231942,#5b3a78 62%,#a8618a 88%);color:#fff;overflow:hidden}
+.hero nav{display:flex;align-items:center;gap:8px 24px;padding-block:18px;flex-wrap:wrap}
+.hero nav b{display:flex;align-items:center;gap:10px;font-size:19px;margin-right:auto}
+.hero nav a{min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px}
+.say{text-align:center;padding-top:clamp(16px,3vw,36px);position:relative;z-index:2}
+.say h1{max-width:18ch;margin-inline:auto}
+.say p{max-width:56ch;margin:14px auto 20px;font-size:18px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.scene{position:absolute;inset:auto 0 0;width:100%;height:min(560px,70%);z-index:0}
+.sign{position:relative;z-index:2;width:min(720px,100%);margin:clamp(24px,3.5vw,40px) auto 0;padding-bottom:clamp(64px,9vw,108px)}
+.sign::before,.sign::after{content:"";position:absolute;bottom:clamp(34px,5vw,60px);width:16px;height:90px;background:linear-gradient(90deg,#3b3444,#15111d)}
+.sign::before{left:16%}.sign::after{right:16%}
+.case{position:relative;z-index:1;background:#17141d;padding:clamp(7px,1.3vw,13px);border-radius:8px;box-shadow:inset 0 2px #4a4456,0 14px 40px #12082a80}
+.case canvas{display:block;width:100%;aspect-ratio:2/1;background:#08070b}
+.pick{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding-block:18px 26px}
+.floor{background:#fff;color:var(--ink);position:relative;z-index:2;margin-top:-30px}
+.pick button,.tabs button{min-height:44px;padding:6px 14px;border-radius:22px;border:0;background:#e9e6f4;color:var(--ink);font:650 15px/1 Overpass,sans-serif;cursor:pointer}
+.pick button:hover,.tabs button:hover{background:#d8d2ec}.pick button[aria-pressed=true],.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+
+.lead{max-width:62ch;margin-top:14px;color:var(--soft)}
+.pages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 24px;margin-top:36px;padding:0;list-style:none}
+.pages canvas{display:block;width:100%;aspect-ratio:2/1;background:#08070b;border-radius:5px;margin-bottom:14px}
+.pages p{color:var(--soft);font-size:16px;margin-top:4px}
+@media(max-width:980px){.pages{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.pages{grid-template-columns:minmax(0,1fr)}}
+
+.real{background:var(--red);color:#fff}
+.two{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.real video{width:100%;aspect-ratio:3/2;border-radius:8px;background:#111}
+.real p{margin-top:14px;max-width:46ch}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:24px}
+.shot{margin-top:16px;background:#212529;border-radius:10px;overflow-x:auto;box-shadow:0 18px 40px #2a1c5c40}
+.shot img{width:100%;height:auto}
+.set ul{margin-top:26px;padding-left:1.15em;columns:2;column-gap:48px}.set li{padding-bottom:9px;break-inside:avoid}.set li::marker{color:var(--red)}
+@media(max-width:700px){.shot img{width:720px;max-width:none}.set ul{columns:1}}
+.go{background:var(--night);color:#fff}
+.go ol{list-style:none;padding:0;margin-top:32px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.go li p{color:#d9d2ee;margin-top:6px;font-size:16px}
+.url{display:flex;gap:10px;margin-top:32px;background:#120b28;border-radius:10px;padding:10px;align-items:center}
+.url code{flex:1;overflow-wrap:anywhere;font:15px/1.45 ui-monospace,Menlo,Consolas,monospace;padding:4px 8px}
+.url .btn{min-width:104px}
+.need{margin-top:30px;color:#d9d2ee;max-width:78ch}.go .cta{justify-content:flex-start;margin-top:26px}
+@media(max-width:820px){.two,.go ol{grid-template-columns:minmax(0,1fr)}.url{flex-direction:column;align-items:stretch}}
+footer{background:#120b28;color:#c9c1e2;font-size:15px;padding-block:28px}
+footer div{display:flex;flex-wrap:wrap;gap:4px 26px;align-items:center}footer a{min-height:44px;display:inline-flex;align-items:center}
+footer p{margin-top:10px;font-size:14px}
+@media(max-width:560px){.hero nav a:not(.keep),#flakes{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <svg class="scene" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <g fill="#fff" opacity=".8" id="flakes"></g>
+    <path d="M0 330Q200 250 430 320T900 290T1440 320V560H0Z" fill="#6d467f"/>
+    <g fill="#3a2757"><path d="M70 470V300L190 215L310 300V470Z"/><path d="M1120 470V310H1080L1230 200L1380 310H1340V470Z"/></g>
+    <g fill="#ffd98a"><path d="M115 335h48v52h-48zM215 335h48v52h-48zM1165 340h50v54h-50zM1250 340h50v54h-50z"/></g>
+    <path d="M56 312L190 217L324 312M1076 314L1230 201L1384 314" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round"/>
+    <g id="bulbs"></g>
+    <g fill="#1f5a45"><path d="M395 480L450 290L505 480ZM960 480L1010 310L1060 480ZM12 490L45 370L78 490ZM1385 490L1415 380L1445 490Z"/></g>
+    <g fill="#174536"><path d="M450 290L505 480H450ZM1010 310L1060 480H1010Z"/></g>
+    <path d="M0 470Q260 420 620 462T1440 440V560H0Z" fill="#dcd6ee"/>
+    <path d="M0 512Q420 470 800 505T1440 492V560H0Z" fill="#fff"/>
+  </svg>
+  <div class="in">
+    <nav aria-label="Main"><b><img src="img/icon.png" alt="" width="36" height="36">Show Marquee</b><a href="#pages">Pages</a><a href="#real">Video</a><a href="#setup">Settings</a><a href="#install">Install</a><a class="keep" href="https://github.com/chergenroeder/fpp-showmarquee">GitHub</a></nav>
+    <div class="say">
+      <h1>Turn your LED matrix into your show’s sign</h1>
+      <p>Show Marquee is a free plugin for Falcon Player (FPP). It tells visitors who you are, when the show runs, how to tune in and how long until Christmas.</p>
+      <div class="cta"><a class="btn" href="https://github.com/chergenroeder/fpp-showmarquee#installation">Install from GitHub</a><a class="btn alt" href="#pages">See what it shows</a></div>
+    </div>
+    <div class="sign"><div class="case"><canvas id="led" role="img" aria-label="Simulated LED sign"></canvas></div></div>
+  </div>
+</header>
+<div class="floor"><div class="in pick" id="pick" role="group" aria-label="Choose what the sign shows"></div></div>
+
+<main>
+<section class="band" id="pages" style="background:#fff"><div class="in">
+  <h2>Seven kinds of page, taking turns</h2>
+  <p class="lead">Switch on the ones you want and put them in any order. Each page is centered and holds still, for five seconds unless you change it. Nothing scrolls, so it’s easy to read from a car.</p>
+  <ul class="pages" id="grid"></ul>
+  <p class="lead" style="font-size:15px;margin-top:32px">These pictures were drawn by the plugin itself at 192×96, with sample show details.</p>
+</div></section>
+
+<section class="band real" id="real"><div class="in two">
+  <video controls muted loop playsinline preload="none" poster="img/matrix.jpg" src="img/matrix.mp4" aria-label="Show Marquee running on an LED matrix, cycling through show times, a QR code, social handles, weather, a logo and a countdown"></video>
+  <div><h2>Here it is on a real matrix</h2><p>This is the sign for Lights at Twin Lakes, running its show times, PulseMesh QR code, social handles, live weather, logo and a countdown to opening night.</p></div>
+</div></section>
+
+<section class="band set" id="setup"><div class="in">
+  <h2>Set it up from FPP, see it before you save</h2>
+  <div class="tabs" id="tabs" role="group" aria-label="Choose a settings tab to see"></div>
+  <div class="shot"><img id="shot" src="img/tab-overview.webp" width="1500" height="1030" alt=""></div>
+  <p class="lead" id="cap" aria-live="polite"></p>
+  <ul>
+    <li>A getting started checklist walks you through the first setup.</li>
+    <li>The live preview is drawn by the plugin, so it matches your matrix.</li>
+    <li>Choose the fonts, sizes and colors every page uses.</li>
+    <li>Turn the sign on or off from a playlist, the FPP scheduler or MQTT.</li>
+    <li>Connect Home Assistant or your own scripts through the <a href="https://github.com/chergenroeder/fpp-showmarquee/blob/master/API.md">REST API</a>.</li>
+  </ul>
+</div></section>
+
+<section class="band go" id="install"><div class="in">
+  <h2>Install it in FPP’s Plugin Manager</h2>
+  <ol>
+    <li><h3>Open the Plugin Manager</h3><p>In FPP, go to Content Setup, then Plugin Manager.</p></li>
+    <li><h3>Add the plugin by URL</h3><p>Paste the address below into Add Plugin from URL and click Install.</p></li>
+    <li><h3>Choose your matrix</h3><p>Open Content Setup, then Show Marquee. Pick your matrix, turn on your pages and click Save.</p></li>
+  </ol>
+  <div class="url"><code id="addr">https://raw.githubusercontent.com/chergenroeder/fpp-showmarquee/master/pluginInfo.json</code><button class="btn" id="copy" type="button" aria-live="polite">Copy</button></div>
+  <p class="need"><strong>You’ll need</strong> FPP 10 or later, and an LED matrix on that same player with a Pixel Overlay model. The first install needs internet access.</p>
+  <div class="cta"><a class="btn" href="https://github.com/chergenroeder/fpp-showmarquee">View on GitHub</a><a class="btn alt" href="https://github.com/chergenroeder/fpp-showmarquee#readme">Read the full guide</a></div>
+</div></section>
+</main>
+<footer><div class="in"><span>Show Marquee by Chuck Hergenroeder</span><a href="https://github.com/chergenroeder/fpp-showmarquee/issues">Report a problem</a><a href="https://github.com/chergenroeder/fpp-showmarquee/blob/master/LICENSE">GPL v3 license</a></div>
+<p class="in">Facebook, Instagram, TikTok and YouTube logos are trademarks of their owners.</p></footer>
+
+<script>
+{
+const P=[
+ ["show","Show name","Smith Family Lights","Your show’s name, your logo, or both, drawn as large as fits."],
+ ["countdown","Countdown","8 Days to Christmas","Count down to Christmas, New Year’s Day, or any date you pick."],
+ ["schedule","Show times","Show Times: Sunday to Thursday 5:30 to 10 PM, Friday and Saturday 5:30 to 11 PM","The whole week with a pointer to tonight, or just tonight’s hours."],
+ ["showprep","Audio app QR code","QR code: scan to get the PulseMesh app before the show","Visitors scan to get PulseMesh or Tune2 before the show starts."],
+ ["weather","Weather","31°F, snow, wind 6 mph NW","Live temperature, wind and sky from Open-Meteo or your own Tempest station."],
+ ["social","Social handles","@SmithFamilyLights on Facebook, Instagram, TikTok and YouTube","Your handle under the logos for Facebook, Instagram, TikTok and YouTube."],
+ ["message","Your messages","Merry Christmas! from the Smiths","Up to 10 of your own, with colors, holiday pictures and dates to show them."],
+ ["timer","Final hours","08:14:32 to Christmas","On the last day, the countdown becomes a ticking clock."]];
+const $=i=>document.getElementById(i);
+const imgs={};
+const load=n=>imgs[n]??=new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src=`img/${n}.png`});
+// Draws a 192x96 page as round LEDs, s pixels per LED
+function led(c,img,s,k=.44){
+  c.width=192*s;c.height=96*s;const g=c.getContext("2d");
+  g.imageSmoothingEnabled=false;g.drawImage(img,0,0,c.width,c.height);
+  const t=document.createElement("canvas");t.width=t.height=s;const d=t.getContext("2d");
+  const dot=()=>{d.beginPath();d.arc(s/2,s/2,s*k,0,7);d.fill()};
+  g.globalCompositeOperation="lighten";d.fillStyle="#1d1b22";dot();g.fillStyle=g.createPattern(t,"repeat");g.fillRect(0,0,c.width,c.height);
+  g.globalCompositeOperation="destination-in";g.fillRect(0,0,c.width,c.height);g.globalCompositeOperation="source-over";
+}
+let at=0,timer;
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let playing=!still;
+$("pick").innerHTML=P.map((p,i)=>`<button type="button" data-i="${i}">${p[1]}</button>`).join("")+`<button type="button" id="play"></button>`;
+async function show(i){
+  at=i;const img=await load(P[i][0]);if(at!==i)return;
+  led($("led"),img,8);$("led").setAttribute("aria-label","Simulated LED sign: "+P[i][2]);
+  document.querySelectorAll("[data-i]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.i==i));
+}
+function run(){clearInterval(timer);$("play").textContent=playing?"Pause":"Play";if(playing)timer=setInterval(()=>show((at+1)%P.length),5000)}
+$("pick").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.id=="play")playing=!playing;else{playing=false;show(+b.dataset.i)}run()});
+$("grid").innerHTML=P.map(p=>`<li><canvas role="img" aria-label="${p[2]}"></canvas><h3>${p[1]}</h3><p>${p[3]}</p></li>`).join("");
+document.querySelectorAll("#grid canvas").forEach((c,i)=>load(P[i][0]).then(m=>led(c,m,5,.52)));
+show(0);run();
+const S=[["overview","Overview","Turn pages on or off and change their order from one list."],
+ ["show","Show","Upload your logo, type your show’s name, or use both."],
+ ["messages","Messages","Write your own messages, with fill-ins for days left, tonight’s hours, temperature and date."],
+ ["countdown","Countdown","Count to Christmas, New Year’s Day or your own date."],
+ ["schedule","Schedule","Pick your show nights and set weeknight and weekend hours."],
+ ["showprep","Show prep","Choose PulseMesh or Tune2 and write the message beside the QR code."],
+ ["social","Social","Switch on each site and type your handle."],
+ ["weather","Weather","Use Open-Meteo or your own Tempest station, and choose what to show."],
+ ["display","Display","Pick your matrix, then set the fonts, sizes and colors every page uses."]];
+$("tabs").innerHTML=S.map((t,i)=>`<button type="button" data-t="${i}">${t[1]}</button>`).join("");
+function tab(i){$("shot").src=`img/tab-${S[i][0]}.webp`;$("shot").alt=`The ${S[i][1]} tab of Show Marquee’s settings in FPP, with a live preview`;$("cap").textContent=S[i][2];document.querySelectorAll("[data-t]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t==i))}
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)tab(+b.dataset.t)});tab(0);
+const A=$("addr"),C=$("copy");
+C.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(A.textContent);C.textContent="Copied"}catch{getSelection().selectAllChildren(A);C.textContent="Selected"}setTimeout(()=>C.textContent="Copy",2000)});
+let r=7;const rnd=()=>(r=r*16807%2147483647)/2147483647;
+$("flakes").innerHTML=Array.from({length:70},()=>`<circle cx="${rnd()*1440|0}" cy="${rnd()*430|0}" r="${(1+rnd()*2.4).toFixed(1)}"/>`).join("");
+const col=["#ff3b4e","#3ddc6b","#ffd23f","#4aa8ff"];
+const line=(x1,y1,x2,y2,n,k)=>Array.from({length:n},(_,i)=>`<circle cx="${x1+(x2-x1)*i/(n-1)}" cy="${y1+(y2-y1)*i/(n-1)+9}" r="5.5" fill="${col[(i+k)%4]}"/>`).join("");
+$("bulbs").innerHTML=line(60,314,190,222,8,0)+line(190,222,320,314,8,3)+line(1080,316,1230,206,9,0)+line(1230,206,1380,316,9,2);
+}
+</script>
+</body>
+</html>
