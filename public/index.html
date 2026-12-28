@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Show Marquee for FPP</title>
+<meta name="description" content="A free FPP plugin that turns your LED matrix into a sign for your light show: countdown, show times, weather, social handles, a QR code and your own messages.">
+<meta property="og:title" content="Show Marquee for FPP">
+<meta property="og:description" content="Turn your LED matrix into a sign for your light show.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://showmarquee.chuckhergenroeder.com/">
+<meta property="og:image" content="https://showmarquee.chuckhergenroeder.com/img/matrix.jpg">
+<link rel="canonical" href="https://showmarquee.chuckhergenroeder.com/">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <svg class="scene" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <g fill="#fff" opacity=".8" id="flakes"></g>
+    <path d="M0 330Q200 250 430 320T900 290T1440 320V560H0Z" fill="#6d467f"/>
+    <g fill="#3a2757"><path d="M70 470V300L190 215L310 300V470Z"/><path d="M1120 470V310H1080L1230 200L1380 310H1340V470Z"/></g>
+    <g fill="#ffd98a"><path d="M115 335h48v52h-48zM215 335h48v52h-48zM1165 340h50v54h-50zM1250 340h50v54h-50z"/></g>
+    <path d="M56 312L190 217L324 312M1076 314L1230 201L1384 314" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round"/>
+    <g id="bulbs"></g>
+    <g fill="#1f5a45"><path d="M395 480L450 290L505 480ZM960 480L1010 310L1060 480ZM12 490L45 370L78 490ZM1385 490L1415 380L1445 490Z"/></g>
+    <g fill="#174536"><path d="M450 290L505 480H450ZM1010 310L1060 480H1010Z"/></g>
+    <path d="M0 470Q260 420 620 462T1440 440V560H0Z" fill="#dcd6ee"/>
+    <path d="M0 512Q420 470 800 505T1440 492V560H0Z" fill="#fff"/>
+  </svg>
+  <div class="in">
+    <nav aria-label="Main"><b><img src="img/icon.png" alt="" width="36" height="36">Show Marquee</b><a href="#pages">Pages</a><a href="#real">Video</a><a href="#setup">Settings</a><a href="#install">Install</a><a class="keep" href="https://github.com/chergenroeder/fpp-showmarquee">GitHub</a></nav>
+    <div class="say">
+      <h1>Turn your LED matrix into your show’s sign</h1>
+      <p>Show Marquee is a free plugin for Falcon Player (FPP). It tells visitors who you are, when the show runs, how to tune in and how long until Christmas.</p>
+      <div class="cta"><a class="btn" href="https://github.com/chergenroeder/fpp-showmarquee#installation">Install from GitHub</a><a class="btn alt" href="#pages">See what it shows</a></div>
+    </div>
+    <div class="sign"><div class="case"><canvas id="led" role="img" aria-label="Simulated LED sign"></canvas></div></div>
+  </div>
+</header>
+<div class="floor"><div class="in pick" id="pick" role="group" aria-label="Choose what the sign shows"></div></div>
+
+<main>
+<section class="band" id="pages" style="background:#fff"><div class="in">
+  <h2>Seven kinds of page, taking turns</h2>
+  <p class="lead">Switch on the ones you want and put them in any order. Each page is centered and holds still, for five seconds unless you change it. Nothing scrolls, so it’s easy to read from a car.</p>
+  <ul class="pages" id="grid"></ul>
+  <p class="lead" style="font-size:15px;margin-top:32px">These pictures were drawn by the plugin itself at 192×96, with sample show details.</p>
+</div></section>
+
+<section class="band real" id="real"><div class="in two">
+  <video controls muted loop playsinline preload="none" poster="img/matrix.jpg" src="img/matrix.mp4" aria-label="Show Marquee running on an LED matrix, cycling through show times, a QR code, social handles, weather, a logo and a countdown"></video>
+  <div><h2>Here it is on a real matrix</h2><p>This is the sign for Lights at Twin Lakes, running its show times, PulseMesh QR code, social handles, live weather, logo and a countdown to opening night.</p></div>
+</div></section>
+
+<section class="band set" id="setup"><div class="in">
+  <h2>Set it up from FPP, see it before you save</h2>
+  <div class="tabs" id="tabs" role="group" aria-label="Choose a settings tab to see"></div>
+  <div class="shot"><img id="shot" src="img/tab-overview.webp" width="1500" height="1030" alt=""></div>
+  <p class="lead" id="cap" aria-live="polite"></p>
+  <ul>
+    <li>A getting started checklist walks you through the first setup.</li>
+    <li>The live preview is drawn by the plugin, so it matches your matrix.</li>
+    <li>Choose the fonts, sizes and colors every page uses.</li>
+    <li>Turn the sign on or off from a playlist, the FPP scheduler or MQTT.</li>
+    <li>Connect Home Assistant or your own scripts through the <a href="https://github.com/chergenroeder/fpp-showmarquee/blob/master/API.md">REST API</a>.</li>
+  </ul>
+</div></section>
+
+<section class="band go" id="install"><div class="in">
+  <h2>Install it in FPP’s Plugin Manager</h2>
+  <ol>
+    <li><h3>Open the Plugin Manager</h3><p>In FPP, go to Content Setup, then Plugin Manager.</p></li>
+    <li><h3>Add the plugin by URL</h3><p>Paste the address below into Add Plugin from URL and click Install.</p></li>
+    <li><h3>Choose your matrix</h3><p>Open Content Setup, then Show Marquee. Pick your matrix, turn on your pages and click Save.</p></li>
+  </ol>
+  <div class="url"><code id="addr">https://raw.githubusercontent.com/chergenroeder/fpp-showmarquee/master/pluginInfo.json</code><button class="btn" id="copy" type="button" aria-live="polite">Copy</button></div>
+  <p class="need"><strong>You’ll need</strong> FPP 10 or later, and an LED matrix on that same player with a Pixel Overlay model. The first install needs internet access.</p>
+  <div class="cta"><a class="btn" href="https://github.com/chergenroeder/fpp-showmarquee">View on GitHub</a><a class="btn alt" href="https://github.com/chergenroeder/fpp-showmarquee#readme">Read the full guide</a></div>
+</div></section>
+</main>
+<footer><div class="in"><span>Show Marquee by Chuck Hergenroeder</span><a href="https://github.com/chergenroeder/fpp-showmarquee/issues">Report a problem</a><a href="https://github.com/chergenroeder/fpp-showmarquee/blob/master/LICENSE">GPL v3 license</a></div>
+<p class="in">Facebook, Instagram, TikTok and YouTube logos are trademarks of their owners.</p></footer>
+
+<script src="site.js"></script>
+</body>
+</html>
