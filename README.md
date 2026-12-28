@@ -1,5 +1,7 @@
 # fpp-showmarquee — Show Marquee
 
+**See it in action: [showmarquee.chuckhergenroeder.com](https://showmarquee.chuckhergenroeder.com)**
+
 A sign for your light show, on an LED matrix. **Show Marquee** shows pages that take turns, each held still and centered for the number of seconds you choose (5 by default): your **show's name and logo**; a **countdown** to Christmas Day, New Year's Day or a date you choose; the **temperature and wind** beside a symbol for the weather (sun, moon, clouds, rain, snow, a storm, fog or wind), from the free **Open-Meteo** internet service or your own **WeatherFlow Tempest** station; your **Facebook, Instagram, TikTok and YouTube** handles with each site's logo; a **show prep** page with a QR code viewers scan to get your show's audio app (**PulseMesh** or **Tune2**); your **show times**; and **your own messages**, each with an optional colour, holiday picture and dates. The countdown's number and text each have their own font, size and colour, and the other pages use the same two styles.
 
 ```
