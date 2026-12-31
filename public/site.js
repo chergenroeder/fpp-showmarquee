@@ -23,7 +23,7 @@ function led(c,img,s,k=.44){
 let at=0,timer;
 const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
 let playing=!still;
-$("pick").innerHTML=P.map((p,i)=>`<button type="button" data-i="${i}">${p[1]}</button>`).join("")+`<button type="button" id="play"></button>`;
+$("pick").innerHTML=P.map((p,i)=>`<button type="button" data-i="${i}" data-umami-event="Preview page" data-umami-event-page="${p[1]}">${p[1]}</button>`).join("")+`<button type="button" id="play"></button>`;
 async function show(i){
   at=i;const img=await load(P[i][0]);if(at!==i)return;
   led($("led"),img,8);$("led").setAttribute("aria-label","Simulated LED sign: "+P[i][2]);
@@ -43,7 +43,7 @@ const S=[["overview","Overview","Turn pages on or off and change their order fro
  ["social","Social","Switch on each site and type your handle."],
  ["weather","Weather","Use Open-Meteo or your own Tempest station, and choose what to show."],
  ["display","Display","Pick your matrix, then set the fonts, sizes and colors every page uses."]];
-$("tabs").innerHTML=S.map((t,i)=>`<button type="button" data-t="${i}">${t[1]}</button>`).join("");
+$("tabs").innerHTML=S.map((t,i)=>`<button type="button" data-t="${i}" data-umami-event="Settings tab" data-umami-event-tab="${t[1]}">${t[1]}</button>`).join("");
 function tab(i){$("shot").src=`img/tab-${S[i][0]}.webp`;$("shot").alt=`The ${S[i][1]} tab of Show Marquee’s settings in FPP, with a live preview`;$("cap").textContent=S[i][2];document.querySelectorAll("[data-t]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t==i))}
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)tab(+b.dataset.t)});tab(0);
 const A=$("addr"),C=$("copy");
